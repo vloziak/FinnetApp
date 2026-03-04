@@ -1,0 +1,33 @@
+#nullable disable
+
+namespace EvolutionaryArchitecture.Fitnet.Contracts.Infrastructure.Migrations;
+
+using System;
+using System.Diagnostics.CodeAnalysis;
+using Microsoft.EntityFrameworkCore.Migrations;
+
+[ExcludeFromCodeCoverage]
+public partial class MakeSignedAtColumnNotRequired : Migration
+{
+    protected override void Up(MigrationBuilder migrationBuilder) =>
+        migrationBuilder.AlterColumn<DateTimeOffset>(
+            name: "SignedAt",
+            schema: "Contracts",
+            table: "Contracts",
+            type: "timestamp with time zone",
+            nullable: true,
+            oldClrType: typeof(DateTimeOffset),
+            oldType: "timestamp with time zone");
+
+    protected override void Down(MigrationBuilder migrationBuilder) =>
+        migrationBuilder.AlterColumn<DateTimeOffset>(
+            name: "SignedAt",
+            schema: "Contracts",
+            table: "Contracts",
+            type: "timestamp with time zone",
+            nullable: false,
+            defaultValue: new DateTimeOffset(new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), TimeSpan.Zero),
+            oldClrType: typeof(DateTimeOffset),
+            oldType: "timestamp with time zone",
+            oldNullable: true);
+}

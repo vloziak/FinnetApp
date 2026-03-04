@@ -3,6 +3,7 @@ namespace EvolutionaryArchitecture.Fitnet.Common.ErrorHandling;
 using BusinessRulesEngine;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using EvolutionaryArchitecture.Fitnet.Contracts.Application;
 
 internal sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {
@@ -25,6 +26,11 @@ internal sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> log
             {
                 Status = StatusCodes.Status409Conflict,
                 Title = businessRuleValidationException.Message
+            },
+            ContractRuleValidationException contractRuleValidationException => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = contractRuleValidationException.Message
             },
             _ => new ProblemDetails
             {
