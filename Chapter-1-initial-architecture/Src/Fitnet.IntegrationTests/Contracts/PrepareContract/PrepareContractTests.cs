@@ -1,10 +1,10 @@
 namespace EvolutionaryArchitecture.Fitnet.IntegrationTests.Contracts.PrepareContract;
 
 using EvolutionaryArchitecture.Fitnet.Contracts;
-using EvolutionaryArchitecture.Fitnet.Contracts.PrepareContract;
+using EvolutionaryArchitecture.Fitnet.Contracts.Application.PrepareContract;
+using EvolutionaryArchitecture.Fitnet.Contracts.Application.SignContract;
 using Common.TestEngine;
 using Common.TestEngine.Configuration;
-using Fitnet.Contracts.SignContract;
 using Microsoft.AspNetCore.Mvc;
 using SignContract;
 
