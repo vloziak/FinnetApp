@@ -11,7 +11,7 @@ internal sealed class NewPassesRegistrationPerMonthReportDataRetriever(IDatabase
         using var connection = databaseConnectionFactory.Create();
         var query = $@"
         SELECT EXTRACT(MONTH FROM ""Passes"".""From"")::INTEGER AS ""{nameof(NewPassesRegistrationsPerMonthDto.MonthOrder)}"",
-               to_char(""Passes"".""From"", 'Month') AS ""{nameof(NewPassesRegistrationsPerMonthDto.MonthName)}"",
+               TRIM(to_char(""Passes"".""From"", 'Month')) AS ""{nameof(NewPassesRegistrationsPerMonthDto.MonthName)}"",
                COUNT(*) AS ""{nameof(NewPassesRegistrationsPerMonthDto.RegisteredPasses)}""
         FROM ""Passes"".""Passes""
         WHERE EXTRACT(YEAR FROM ""Passes"".""From"") = '{timeProvider.GetUtcNow().Year}'

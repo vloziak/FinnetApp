@@ -1,7 +1,6 @@
 namespace EvolutionaryArchitecture.Fitnet.UnitTests.Contracts.SignContract;
 
-using Fitnet.Contracts.Data;
-using PrepareContract;
+using EvolutionaryArchitecture.Fitnet.Contracts.Domain;
 
 public class SignContractTests
 {
@@ -25,13 +24,7 @@ public class SignContractTests
 
     private static Contract PrepareContract(DateTimeOffset preparedAt)
     {
-        var prepareContractParameters = PrepareContractParameters.GetValid();
-        var contract = Contract.Prepare(
-            Guid.NewGuid(),
-            prepareContractParameters.MaxAge,
-            prepareContractParameters.MaxHeight,
-            preparedAt);
-
+        var contract = Contract.Prepare(Guid.NewGuid(), preparedAt);
         return contract;
     }
 }

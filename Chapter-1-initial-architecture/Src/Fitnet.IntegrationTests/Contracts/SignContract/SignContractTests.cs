@@ -1,8 +1,8 @@
 namespace EvolutionaryArchitecture.Fitnet.IntegrationTests.Contracts.SignContract;
 
 using EvolutionaryArchitecture.Fitnet.Contracts;
-using EvolutionaryArchitecture.Fitnet.Contracts.PrepareContract;
-using EvolutionaryArchitecture.Fitnet.Contracts.SignContract;
+using EvolutionaryArchitecture.Fitnet.Contracts.Application.PrepareContract;
+using EvolutionaryArchitecture.Fitnet.Contracts.Application.SignContract;
 using PrepareContract;
 using Common.TestEngine.Configuration;
 using Fitnet.Contracts.SignContract.Events;
